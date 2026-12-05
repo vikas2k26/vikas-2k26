@@ -22,7 +22,7 @@ import {
 const SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycbwsKEZY2bUfb8LWFeA_4Gr53M4rHrnjtrtVmd2pY8R_UArsJIxzY0JGjwjIo85vTXzI/exec";
 
-const QR_IMAGE_URL = "/PAYMENTS-QR.jpeg";
+const QR_IMAGE_URL = `${import.meta.env.BASE_URL}PAYMENTS-QR.jpeg`;
 
 // ==========================================
 // VIKAS 2K26 — OFFICIAL EVENT DETAILS
