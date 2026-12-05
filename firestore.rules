@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /registrations/{registrationId} {
+      // Public registration form: allow creating validated registration records.
+      // Do not allow public visitors to read, edit, or delete registrations.
+      allow create: if
+        request.resource.data.keys().hasAll([
+          'fullName', 'email', 'phone', 'college', 'department', 'year',
+          'eventId', 'eventName', 'category', 'createdAt', 'source'
+        ]) &&
+        request.resource.data.fullName is string &&
+        request.resource.data.fullName.size() >= 2 &&
+        request.resource.data.fullName.size() <= 100 &&
+        request.resource.data.email is string &&
+        request.resource.data.email.size() <= 150 &&
+        request.resource.data.phone is string &&
+        request.resource.data.phone.size() >= 8 &&
+        request.resource.data.phone.size() <= 18 &&
+        request.resource.data.college is string &&
+        request.resource.data.college.size() >= 2 &&
+        request.resource.data.college.size() <= 150 &&
+        request.resource.data.department is string &&
+        request.resource.data.department.size() >= 2 &&
+        request.resource.data.department.size() <= 80 &&
+        request.resource.data.year is string &&
+        request.resource.data.year.size() <= 20 &&
+        request.resource.data.eventId in [
+          'maya-vyusha', 'maya-srishti', 'karma-krithi',
+          'guest-lecture', 'interactive-session',
+          'medha-ai', 'vakchaturya', 'samedha'
+        ] &&
+        request.resource.data.category in ['Technical', 'Non-Technical'] &&
+        request.resource.data.source == 'VIKAS 2K26 website';
+      allow read, update, delete: if false;
+    }
+  }
+}
